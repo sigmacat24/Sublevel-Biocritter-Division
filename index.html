@@ -1,35 +1,35 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Escape Room</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SUBLEVEL: Biocritter Division</title>
 
   <!-- Google Font -->
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --bg1: #0f2027;
-      --bg2: #203a43;
-      --bg3: #2c5364;
-      --accent: #00ffe1;
+      --bg-dark: #1a0a0a;
+      --bg-mid: #330000;
+      --bg-light: #660000;
+      --accent: #ff4c4c;
+      --glass: rgba(255, 76, 76, 0.08);
     }
 
     * {
-      box-sizing: border-box;
       margin: 0;
       padding: 0;
+      box-sizing: border-box;
       font-family: 'Poppins', sans-serif;
     }
 
     body {
       min-height: 100vh;
-      background: linear-gradient(-45deg, var(--bg1), var(--bg2), var(--bg3));
+      background: linear-gradient(-45deg, var(--bg-dark), var(--bg-mid), var(--bg-light));
       background-size: 400% 400%;
-      animation: gradientMove 12s ease infinite;
-      color: white;
-      overflow-x: hidden;
+      animation: gradientMove 20s ease infinite;
+      color: #f2f2f2;
     }
 
     @keyframes gradientMove {
@@ -39,103 +39,62 @@
     }
 
     header {
-      padding: 80px 20px;
       text-align: center;
-      animation: fadeDown 1.2s ease forwards;
+      padding: 60px 20px;
+      background: rgba(0,0,0,0.4);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--accent);
     }
 
     header h1 {
       font-size: clamp(2.5rem, 6vw, 4rem);
-      font-weight: 800;
-      background: linear-gradient(90deg, #00ffe1, #6effff);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      color: var(--accent);
+      letter-spacing: 0.05em;
     }
 
     header p {
-      margin-top: 15px;
+      opacity: 0.8;
+      margin-top: 12px;
       font-size: 1.2rem;
-      opacity: 0.85;
     }
 
-    @keyframes fadeDown {
-      from {
-        opacity: 0;
-        transform: translateY(-30px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .container {
-      max-width: 1100px;
+    main {
+      max-width: 1000px;
       margin: auto;
       padding: 40px 20px;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 30px;
+      gap: 40px;
     }
 
-    .card {
-      background: rgba(255, 255, 255, 0.08);
-      backdrop-filter: blur(12px);
+    section {
+      background: var(--glass);
+      backdrop-filter: blur(14px);
+      padding: 25px 30px;
       border-radius: 20px;
-      padding: 30px;
-      transition: transform 0.4s ease, box-shadow 0.4s ease;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(120deg, transparent, rgba(0,255,225,0.3), transparent);
-      opacity: 0;
-      transition: opacity 0.4s ease;
-    }
-
-    .card:hover::before {
-      opacity: 1;
-    }
-
-    .card:hover {
-      transform: translateY(-12px) scale(1.02);
-      box-shadow: 0 20px 60px rgba(0, 255, 225, 0.25);
-    }
-
-    .card h2 {
-      margin-bottom: 12px;
-      font-size: 1.6rem;
-    }
-
-    .card p {
-      opacity: 0.85;
-      line-height: 1.6;
-    }
-
-    .cta {
-      text-align: center;
-      margin: 80px 20px;
-    }
-
-    .cta button {
-      padding: 16px 40px;
-      font-size: 1.1rem;
-      border: none;
-      border-radius: 50px;
-      cursor: pointer;
-      background: linear-gradient(90deg, #00ffe1, #6effff);
-      color: #003333;
-      font-weight: 700;
+      border: 1px solid rgba(255,76,76,0.2);
       transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
 
-    .cta button:hover {
-      transform: scale(1.08);
-      box-shadow: 0 15px 40px rgba(0,255,225,0.4);
+    section:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 15px 40px rgba(255,76,76,0.3);
+    }
+
+    section h2 {
+      font-size: 1.8rem;
+      color: var(--accent);
+      margin-bottom: 15px;
+    }
+
+    section p, section li {
+      font-size: 1rem;
+      line-height: 1.6;
+      margin-bottom: 10px;
+    }
+
+    ul {
+      padding-left: 20px;
+      list-style: disc;
     }
 
     footer {
@@ -143,47 +102,113 @@
       padding: 30px;
       opacity: 0.6;
       font-size: 0.9rem;
+      border-top: 1px solid rgba(255,76,76,0.2);
     }
+
+    /* Buttons for external links */
+    .btn {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 10px 22px;
+      border-radius: 50px;
+      background: linear-gradient(135deg, #ff4c4c, #ff1a1a);
+      color: #fff;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 25px rgba(255,76,76,0.4);
+    }
+
+    /* Version badge */
+    .version {
+      position: fixed;
+      bottom: 12px;
+      right: 12px;
+      background: rgba(0,0,0,0.6);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,76,76,0.3);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      opacity: 0.8;
+      z-index: 9999;
+      pointer-events: none;
+    }
+
+    /* Highlight clues and puzzles */
+    .highlight {
+      color: #ff9999;
+      font-weight: 600;
+    }
+
   </style>
 </head>
-
 <body>
 
   <header>
-    <h1>Escape Room</h1>
-    <p>Can you solve the puzzles and escape?</p>
+    <h1>SUBLEVEL: Biocritter Division</h1>
+    <p>Escape Room Story & Puzzle Guide</p>
   </header>
 
-  <section class="container">
-    <div class="card">
-      <h2>🧠 Puzzle Logic</h2>
-      <p>Think outside the box. Each challenge requires clever reasoning and observation.</p>
-    </div>
+  <main>
 
-    <div class="card">
-      <h2>🔐 Hidden Codes</h2>
-      <p>Secrets are everywhere. Look closely, patterns matter more than you think.</p>
-    </div>
+    <section>
+      <h2>Story Concept</h2>
+      <p><span class="highlight">Theme:</span> Liminal Space</p>
+      <p><span class="highlight">Setting:</span> Hidden Biological Laboratory beneath Florida</p>
+      <p><span class="highlight">Atmosphere:</span> Mysterious, Tense, Futuristic</p>
+      <p><span class="highlight">Backstory:</span> Players are a group of researchers hired by an unknown organisation to investigate an old biological research lab. They enter via a bunker and travel down an unstable lift into the facility’s vast corridors.</p>
+      <p><span class="highlight">Main Objective:</span> Stop the creature from fully evolving before time runs out.</p>
+      <p><span class="highlight">Failure Consequence:</span> Lockdown activates if evolution completes, leaving only alternate escape routes. If unsuccessful, players are trapped forever.</p>
+      <p><span class="highlight">Antagonist:</span> The evolving creature, progress visible through CCTV and affected by bonus puzzles.</p>
+    </section>
 
-    <div class="card">
-      <h2>⏱ Time Pressure</h2>
-      <p>The clock is ticking. Solve everything before time runs out.</p>
-    </div>
-  </section>
+    <section>
+      <h2>Story Structure</h2>
+      <ul>
+        <li><strong>Beginning:</strong> Enter via unstable lift; introduce world & lab setting.</li>
+        <li><strong>Middle:</strong> Navigate corridors, solve puzzles, discover creature’s evolution progress, tension rises.</li>
+        <li><strong>Ending:</strong> Final challenge: Stop evolution or escape quickly after creature fully evolves. Outcome: creature killed/trapped or players escape alive.</li>
+      </ul>
+    </section>
 
-  <div class="cta">
-    <button onclick="startGame()">Start Escape</button>
-  </div>
+    <section>
+      <h2>Clues & Puzzle Ideas</h2>
+      <ul>
+        <li>Hidden messages using UV ink; discovered via bonus puzzles.</li>
+        <li>Cypher wheels / Caesar shifts to decode messages.</li>
+        <li>Jigsaw map fragments revealing coordinates to next area.</li>
+        <li>Locked boxes requiring symbol sequences.</li>
+        <li>Pattern matching in room objects (tiles, books, spines).</li>
+        <li>Audio messages with reversed speech.</li>
+        <li>Combination locks revealed through story clues.</li>
+        <li>Puzzle boxes containing next narrative parts.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Example Story Concepts</h2>
+      <ul>
+        <li>The Forgotten Library – Solve riddles to unlock banned knowledge and a memory-curing virus.</li>
+        <li>Time Traveller’s Lab – Repair a broken time machine before the lab collapses.</li>
+        <li>Pharaoh’s Tomb – Decode hieroglyphs before a curse awakens.</li>
+        <li>The Vanished Astronaut – Investigate strange transmissions from a missing crew member.</li>
+        <li>The Stolen Painting – Recover coded clues hidden in artworks before the thief returns.</li>
+      </ul>
+    </section>
+
+  </main>
 
   <footer>
-    © 2026 Escape Room • Built on GitHub Pages
+    © 2026 sigmacat24 • Built on GitHub Pages
   </footer>
 
-  <script>
-    function startGame() {
-      alert("The escape begins... 👀🔐");
-    }
-  </script>
+  <div class="version">v1.0.0</div>
 
 </body>
 </html>
