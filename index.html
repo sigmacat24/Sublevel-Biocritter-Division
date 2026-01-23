@@ -13,12 +13,12 @@
     /* ROOT VARIABLES */
     /* ===================== */
     :root {
-      --bg-dark: #1a0a0a;         /* Base dark red background */
-      --bg-mid: #330000;          /* Mid tone for gradient */
-      --bg-light: #660000;        /* Light tone for gradient highlights */
-      --accent: #ff4c4c;          /* Red accent for headings and buttons */
-      --glass: rgba(255,76,76,0.08); /* Glass effect on sections */
-      --glow: rgba(255,76,76,0.6);   /* Glow for hover effects */
+      --bg-dark: #1a0a0a;
+      --bg-mid: #330000;
+      --bg-light: #660000;
+      --accent: #ff4c4c;
+      --glass: rgba(255,76,76,0.08);
+      --glow: rgba(255,76,76,0.6);
     }
 
     /* ===================== */
@@ -111,7 +111,7 @@
     }
 
     /* ===================== */
-    /* MAIN CONTENT STYLES */
+    /* MAIN CONTENT */
     /* ===================== */
     main {
       max-width: 1200px;
@@ -151,6 +151,11 @@
       z-index: 0;
     }
 
+    @keyframes floatCircle {
+      0% { transform: translate(0, 0); }
+      100% { transform: translate(30px, 40px); }
+    }
+
     section h2 {
       font-size: 1.8rem;
       color: var(--accent);
@@ -172,11 +177,6 @@
       list-style: disc;
     }
 
-    @keyframes floatCircle {
-      0% { transform: translate(0, 0); }
-      100% { transform: translate(30px, 40px); }
-    }
-
     /* ===================== */
     /* BUTTONS */
     /* ===================== */
@@ -192,6 +192,7 @@
       position: relative;
       z-index: 1;
       transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
     }
 
     .btn:hover {
@@ -230,17 +231,80 @@
       pointer-events: none;
     }
 
-    /* ===================== */
-    /* HIGHLIGHT TEXT */
-    /* ===================== */
     .highlight {
       color: #ff9999;
       font-weight: 600;
     }
 
+    /* ===================== */
+    /* POPUP STYLES */
+    /* ===================== */
+    .popup {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0);
+      background: rgba(0,0,0,0.9);
+      border: 2px solid var(--accent);
+      border-radius: 15px;
+      padding: 30px;
+      max-width: 500px;
+      width: 90%;
+      color: #fff;
+      text-align: left;
+      z-index: 10000;
+      box-shadow: 0 20px 60px var(--glow);
+      transition: transform 0.3s ease;
+    }
+
+    .popup.active {
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .popup h3 {
+      color: var(--accent);
+      margin-bottom: 15px;
+    }
+
+    .popup button {
+      display: block;
+      margin-top: 20px;
+      padding: 8px 20px;
+      border: none;
+      border-radius: 50px;
+      background: var(--accent);
+      color: #000;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* ===================== */
+    /* DIRECTORY LIST STYLES */
+    /* ===================== */
+    .directory {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 15px;
+      margin-top: 15px;
+    }
+
+    .directory div {
+      background: rgba(255,76,76,0.15);
+      padding: 15px;
+      border-radius: 10px;
+      text-align: center;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .directory div:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 25px var(--glow);
+    }
+
   </style>
 </head>
-
 <body>
 
   <!-- ===================== -->
@@ -265,30 +329,24 @@
     <section>
       <h2>Welcome to the Lab</h2>
       <p>Step into a secret underground laboratory, hidden beneath Florida. Navigate through dark corridors, uncover clues, and survive the evolving <span class="highlight">creature</span>.</p>
-      <a href="#" class="btn">Start the Experience</a>
-    </section>
-
-    <!-- Section: Features -->
-    <section>
-      <h2>Features</h2>
-      <ul>
-        <li>Dynamic puzzles scattered throughout multiple rooms.</li>
-        <li>Hidden UV messages revealed through mini challenges.</li>
-        <li>Real-time CCTV simulation of the lab’s central room.</li>
-        <li>Bonus puzzles affect creature evolution — your choices matter.</li>
-        <li>Immersive storytelling with beginning, middle, and high-stakes endings.</li>
-      </ul>
+      <div class="directory">
+        <div onclick="showPopup('directory1')">Entrance Bunker</div>
+        <div onclick="showPopup('directory2')">Corridor A</div>
+        <div onclick="showPopup('directory3')">Central Lab</div>
+        <div onclick="showPopup('directory4')">Research Wing</div>
+        <div onclick="showPopup('directory5')">Containment Chamber</div>
+      </div>
     </section>
 
     <!-- Section: Story -->
     <section>
       <h2>The Story</h2>
-      <p>Players are researchers hired by an unknown organization to investigate a long-abandoned biological lab. As they descend through an unstable lift, tension rises with every corridor. Clues hint at the laboratory’s dark past, and the evolving <span class="highlight">creature</span> threatens to lock down the facility forever.</p>
+      <p>Players are researchers hired to investigate a long-abandoned biological lab. As they descend through the unstable lift, tension rises in every corridor. Clues hint at the lab’s dark past, and the evolving <span class="highlight">creature</span> threatens to lock down the facility forever.</p>
     </section>
 
     <!-- Section: Puzzles -->
     <section>
-      <h2>Puzzle Mechanics</h2>
+      <h2>Puzzles</h2>
       <ul>
         <li>Decode messages using cypher wheels and coded notes.</li>
         <li>Combine jigsaw map fragments to locate rooms.</li>
@@ -296,13 +354,7 @@
         <li>Listen carefully to reversed audio recordings for clues.</li>
         <li>Use UV tools to reveal hidden symbols off the main path.</li>
       </ul>
-    </section>
-
-    <!-- Section: Get Involved -->
-    <section>
-      <h2>Get Involved</h2>
-      <p>Participate solo or in groups. Every puzzle solved affects your chances of stopping the creature. Are you ready to test your wits, courage, and teamwork in the ultimate <span class="highlight">escape challenge</span>?</p>
-      <a href="#" class="btn">Join Now</a>
+      <a class="btn" onclick="showPopup('puzzlePopup')">View Puzzle Example</a>
     </section>
 
   </main>
@@ -314,8 +366,58 @@
     © 2026 sigmacat24 • Built on GitHub Pages
   </footer>
 
-  <!-- VERSION TAG -->
-  <div class="version">v1.0.0</div>
+  <div class="version">v1.1.0</div>
+
+  <!-- ===================== -->
+  <!-- POPUPS -->
+  <!-- ===================== -->
+  <div class="popup" id="directory1">
+    <h3>Entrance Bunker</h3>
+    <p>Dark metal walls, emergency lighting flickers. The lift is unstable but functional. A keypad beside the door requires a code from a hidden note in the research files.</p>
+    <button onclick="closePopup('directory1')">Close</button>
+  </div>
+
+  <div class="popup" id="directory2">
+    <h3>Corridor A</h3>
+    <p>Long narrow hallway with lab doors on either side. Flickering CCTV screens show the creature in the central lab. Bonus clues hidden under floor panels.</p>
+    <button onclick="closePopup('directory2')">Close</button>
+  </div>
+
+  <div class="popup" id="directory3">
+    <h3>Central Lab</h3>
+    <p>The creature's evolution can be monitored here. Complex machinery hums. Puzzle consoles control locks to containment rooms.</p>
+    <button onclick="closePopup('directory3')">Close</button>
+  </div>
+
+  <div class="popup" id="directory4">
+    <h3>Research Wing</h3>
+    <p>Abandoned workstations, scattered papers, and experimental containers. UV lights reveal hidden messages on walls and lab notes.</p>
+    <button onclick="closePopup('directory4')">Close</button>
+  </div>
+
+  <div class="popup" id="directory5">
+    <h3>Containment Chamber</h3>
+    <p>Final room where the creature can be stopped. Complex locking mechanisms and security doors. The final challenge awaits.</p>
+    <button onclick="closePopup('directory5')">Close</button>
+  </div>
+
+  <div class="popup" id="puzzlePopup">
+    <h3>Puzzle Example</h3>
+    <p>Use a Caesar shift cipher to decode the hidden lab note: <strong>"GUVF VF N FRPERG ZRFFNTR"</strong>. Hint: shift -13.</p>
+    <button onclick="closePopup('puzzlePopup')">Close</button>
+  </div>
+
+  <script>
+    // Show a popup
+    function showPopup(id) {
+      document.getElementById(id).classList.add('active');
+    }
+
+    // Close a popup
+    function closePopup(id) {
+      document.getElementById(id).classList.remove('active');
+    }
+  </script>
 
 </body>
 </html>
