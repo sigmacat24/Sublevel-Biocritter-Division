@@ -1,248 +1,203 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SUBLEVEL: Biocritter Division</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SUBLEVEL: Biocritter Division</title>
 
-  <!-- Google Font -->
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
 
-  <style>
-    :root {
-      --bg-dark: #1a0a0a;
-      --bg-mid: #330000;
-      --bg-light: #660000;
-      --accent: #ff4c4c;
-      --glass: rgba(255,76,76,0.08);
-      --glow: rgba(255,76,76,0.6);
-    }
+<style>
+:root {
+  --bg-dark: #1a0a0a;
+  --bg-mid: #330000;
+  --bg-light: #660000;
+  --accent: #ff4c4c;
+  --glass: rgba(255,76,76,0.08);
+  --glow: rgba(255,76,76,0.6);
+}
 
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: 'Poppins', sans-serif;
-    }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
 
-    body {
-      min-height: 100vh;
-      background: linear-gradient(-45deg, var(--bg-dark), var(--bg-mid), var(--bg-light));
-      background-size: 400% 400%;
-      animation: gradientMove 20s ease infinite;
-      color: #f2f2f2;
-      overflow-x: hidden;
-    }
+body {
+  min-height: 100vh;
+  background: linear-gradient(-45deg, var(--bg-dark), var(--bg-mid), var(--bg-light));
+  background-size: 400% 400%;
+  animation: gradientMove 20s ease infinite;
+  color: #f2f2f2;
+  overflow-x: hidden;
+}
 
-    @keyframes gradientMove {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
-    }
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
 
-    .pinwheel {
-      position: fixed;
-      inset: -50%;
-      background: repeating-conic-gradient(
-        from 0deg,
-        #330000 0deg 20deg,
-        #660000 20deg 40deg
-      );
-      animation: spin 50s linear infinite, drift 30s linear infinite;
-      z-index: -1;
-      opacity: 0.25;
-    }
+.pinwheel {
+  position: fixed;
+  inset: -50%;
+  background: repeating-conic-gradient(
+    from 0deg,
+    #330000 0deg 20deg,
+    #660000 20deg 40deg
+  );
+  animation: spin 50s linear infinite, drift 30s linear infinite;
+  z-index: -1;
+  opacity: 0.25;
+}
 
-    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-    @keyframes drift { from { background-position: 0 0; } to { background-position: 1000px 1000px; } }
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes drift { from { background-position: 0 0; } to { background-position: 1000px 1000px; } }
 
-    header {
-      text-align: center;
-      padding: 60px 20px 40px 20px;
-      background: rgba(0,0,0,0.4);
-      backdrop-filter: blur(8px);
-      border-bottom: 2px solid var(--accent);
-    }
+/* Typewriter animation */
+.typewriter {
+  font-size: clamp(1.1rem, 2vw, 1.3rem);
+  line-height: 1.8;
+  max-width: 900px;
+  margin: 50px auto 40px auto;
+  border-left: 4px solid var(--accent);
+  padding-left: 20px;
+  white-space: pre-wrap;
+  overflow: hidden;
+  animation: typing 40s steps(700, end), blinkCaret 0.8s step-end infinite;
+}
 
-    header img {
-      max-width: 140px;
-      margin-bottom: 20px;
-    }
+@keyframes typing {
+  from { width: 0; }
+  to { width: 100%; }
+}
 
-    header h1 {
-      font-size: clamp(2rem, 5vw, 3.5rem);
-      color: var(--accent);
-      letter-spacing: 0.05em;
-      animation: pulse 2s infinite;
-    }
+@keyframes blinkCaret {
+  0%, 100% { border-color: transparent; }
+  50% { border-color: var(--accent); }
+}
 
-    @keyframes pulse { 0%,100% { text-shadow: 0 0 10px var(--accent), 0 0 20px var(--accent); } 50% { text-shadow: 0 0 20px rgba(255,76,76,0.6), 0 0 40px rgba(255,76,76,0.6); } }
+main {
+  max-width: 1200px;
+  margin: auto;
+  padding: 0 20px 50px 20px;
+  display: grid;
+  gap: 50px;
+}
 
-    header p { opacity: 0.8; margin-top: 10px; font-size: 1.1rem; animation: floatText 4s ease-in-out infinite; }
-    @keyframes floatText { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+section {
+  background: var(--glass);
+  backdrop-filter: blur(14px);
+  padding: 30px 35px;
+  border-radius: 20px;
+  border: 1px solid rgba(255,76,76,0.2);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
 
-    main {
-      max-width: 1200px;
-      margin: auto;
-      padding: 50px 20px;
-      display: grid;
-      gap: 50px;
-    }
+section:hover { transform: translateY(-8px); box-shadow: 0 25px 60px var(--glow); }
 
-    section {
-      background: var(--glass);
-      backdrop-filter: blur(14px);
-      padding: 30px 35px;
-      border-radius: 20px;
-      border: 1px solid rgba(255,76,76,0.2);
-      transition: transform 0.4s ease, box-shadow 0.4s ease;
-      position: relative;
-      overflow: hidden;
-    }
+section::before {
+  content: "";
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(255,76,76,0.2) 0%, transparent 70%);
+  border-radius: 50%;
+  top: -50px;
+  right: -50px;
+  animation: floatCircle 8s ease-in-out infinite alternate;
+  z-index: 0;
+}
 
-    section:hover { transform: translateY(-8px); box-shadow: 0 25px 60px var(--glow); }
+@keyframes floatCircle { 0% { transform: translate(0, 0); } 100% { transform: translate(30px, 40px); } }
 
-    section::before {
-      content: "";
-      position: absolute;
-      width: 200px;
-      height: 200px;
-      background: radial-gradient(circle, rgba(255,76,76,0.2) 0%, transparent 70%);
-      border-radius: 50%;
-      top: -50px;
-      right: -50px;
-      animation: floatCircle 8s ease-in-out infinite alternate;
-      z-index: 0;
-    }
+section h2 { font-size: 1.8rem; color: var(--accent); margin-bottom: 20px; position: relative; z-index: 1; }
+section p, section li { font-size: 1rem; line-height: 1.6; margin-bottom: 12px; position: relative; z-index: 1; }
+ul { padding-left: 20px; list-style: disc; }
 
-    @keyframes floatCircle { 0% { transform: translate(0, 0); } 100% { transform: translate(30px, 40px); } }
+.booking-image {
+  width: 120px;
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  border-radius: 12px;
+  opacity: 0.8;
+}
 
-    section h2 { font-size: 1.8rem; color: var(--accent); margin-bottom: 20px; position: relative; z-index: 1; }
-    section p, section li { font-size: 1rem; line-height: 1.6; margin-bottom: 12px; position: relative; z-index: 1; }
-    ul { padding-left: 20px; list-style: disc; }
+.btn { display: inline-block; margin-top: 20px; padding: 12px 28px; border-radius: 50px; background: linear-gradient(135deg, #ff4c4c, #ff1a1a); color: #fff; font-weight: 600; text-decoration: none; transition: transform 0.3s ease, box-shadow 0.3s ease; cursor: pointer; }
+.btn:hover { transform: scale(1.1); box-shadow: 0 10px 30px var(--glow); }
 
-    .btn { display: inline-block; margin-top: 20px; padding: 12px 28px; border-radius: 50px; background: linear-gradient(135deg, #ff4c4c, #ff1a1a); color: #fff; font-weight: 600; text-decoration: none; transition: transform 0.3s ease, box-shadow 0.3s ease; cursor: pointer; }
-    .btn:hover { transform: scale(1.1); box-shadow: 0 10px 30px var(--glow); }
+footer { text-align: center; padding: 40px; opacity: 0.6; font-size: 0.9rem; border-top: 1px solid rgba(255,76,76,0.2); background: rgba(0,0,0,0.3); }
 
-    footer { text-align: center; padding: 40px; opacity: 0.6; font-size: 0.9rem; border-top: 1px solid rgba(255,76,76,0.2); background: rgba(0,0,0,0.3); }
+.version { position: fixed; bottom: 12px; right: 12px; background: rgba(0,0,0,0.6); backdrop-filter: blur(8px); border: 1px solid rgba(255,76,76,0.3); padding: 6px 12px; border-radius: 999px; font-size: 0.75rem; letter-spacing: 0.1em; opacity: 0.8; z-index: 9999; pointer-events: none; }
 
-    .version { position: fixed; bottom: 12px; right: 12px; background: rgba(0,0,0,0.6); backdrop-filter: blur(8px); border: 1px solid rgba(255,76,76,0.3); padding: 6px 12px; border-radius: 999px; font-size: 0.75rem; letter-spacing: 0.1em; opacity: 0.8; z-index: 9999; pointer-events: none; }
+/* Booking form styles */
+form { display: grid; gap: 15px; }
+form label { font-weight: 600; margin-bottom: 5px; }
+form input, form select, form textarea { padding: 10px; border-radius: 8px; border: 1px solid rgba(255,76,76,0.3); background: rgba(0,0,0,0.3); color: #fff; font-size: 1rem; }
+form button { width: fit-content; padding: 12px 28px; border: none; border-radius: 50px; background: var(--accent); color: #000; font-weight: 600; cursor: pointer; transition: transform 0.3s ease, box-shadow 0.3s ease; }
+form button:hover { transform: scale(1.05); box-shadow: 0 10px 25px var(--glow); }
 
-    .highlight { color: #ff9999; font-weight: 600; }
-
-    /* Booking form styles */
-    form { display: grid; gap: 15px; }
-    form label { font-weight: 600; margin-bottom: 5px; }
-    form input, form select, form textarea { padding: 10px; border-radius: 8px; border: 1px solid rgba(255,76,76,0.3); background: rgba(0,0,0,0.3); color: #fff; font-size: 1rem; }
-    form button { width: fit-content; padding: 12px 28px; border: none; border-radius: 50px; background: var(--accent); color: #000; font-weight: 600; cursor: pointer; transition: transform 0.3s ease, box-shadow 0.3s ease; }
-    form button:hover { transform: scale(1.05); box-shadow: 0 10px 25px var(--glow); }
-
-    /* Image inside booking */
-    .booking-image { width: 100%; border-radius: 12px; margin-bottom: 20px; }
-  </style>
+</style>
 </head>
 <body>
 
-  <div class="pinwheel"></div>
+<div class="pinwheel"></div>
 
-  <header>
-    <img src="images/Logo.png" alt="SUBLEVEL Logo">
-    <h1>SUBLEVEL: Biocritter Division</h1>
-    <p>Interactive Escape Room Experience</p>
-  </header>
+<!-- Typewriter Text Block -->
+<div class="typewriter">
+Due to what can only be described as a catastrophic misunderstanding, on-site researchers were informed they were attending a birthday celebration. This was incorrect. Upon arrival, personnel were sealed inside the facility and promptly evacuated through the air ducts, leaving the site completely unstaffed. During this absence, the ‘creature’ entered an unscheduled and highly inconvenient evolutionary phase. The parent company is furious, legally cornered, and no longer pretending this was a good idea. All festivities are canceled. Your objective is to descend into the sublevels, slow or halt the creature’s full evolution, and terminate it before containment becomes impossible. Escape is not guaranteed, survival is optional, and failure will be recorded as “preventable.”
+</div>
 
-  <main>
-    <!-- Introduction -->
-    <section>
-      <h2>Welcome to the Lab</h2>
-      <p>Step into a secret underground laboratory. Navigate corridors, uncover clues, and survive the evolving <span class="highlight">creature</span>.</p>
-    </section>
+<main>
 
-    <!-- Story -->
-    <section>
-      <h2>The Story</h2>
-      <p>Players are researchers investigating a long-abandoned biological lab. Descend through an unstable lift into dark corridors. Tension rises, and the evolving <span class="highlight">creature</span> threatens to lock down the facility forever.</p>
-    </section>
+  <!-- Story / Info -->
+  <section>
+    <h2>Sublevel Overview</h2>
+    <img src="images/Box_Mockups.png" alt="Experience Preview" class="booking-image">
+    <p>Navigate the darkened corridors, uncover hidden clues, and engage with the evolving <strong>creature</strong>. Time is your enemy, and every decision could be the difference between survival and permanent containment.</p>
+    <p>Use bonus tools discovered in off-path rooms to slow the evolution process. Each room may hold a secret; observation and speed are key. Prepare for a tense, immersive experience where the environment itself challenges your perception and courage.</p>
+  </section>
 
-    <!-- Directory -->
-    <section>
-      <h2>Facility Directory</h2>
-      <div class="directory">
-        <div onclick="showPopup('directory1')">Entrance Bunker</div>
-        <div onclick="showPopup('directory2')">Corridor A</div>
-        <div onclick="showPopup('directory3')">Central Lab</div>
-        <div onclick="showPopup('directory4')">Research Wing</div>
-        <div onclick="showPopup('directory5')">Containment Chamber</div>
-      </div>
-    </section>
+  <!-- Booking Section -->
+  <section>
+    <h2>Book Your Experience</h2>
+    <form onsubmit="alert('Booking submitted!'); return false;">
+      <label for="name">Full Name</label>
+      <input type="text" id="name" name="name" required>
 
-    <!-- Booking Section -->
-    <section>
-      <h2>Book Your Experience</h2>
-      <img src="images/Box_Mockups.png" alt="Experience Preview" class="booking-image">
-      <form onsubmit="alert('Booking submitted!'); return false;">
-        <label for="name">Full Name</label>
-        <input type="text" id="name" name="name" required>
+      <label for="email">Email Address</label>
+      <input type="email" id="email" name="email" required>
 
-        <label for="email">Email Address</label>
-        <input type="email" id="email" name="email" required>
+      <label for="date">Preferred Date</label>
+      <input type="date" id="date" name="date" required>
 
-        <label for="date">Preferred Date</label>
-        <input type="date" id="date" name="date" required>
+      <label for="group">Group Size</label>
+      <select id="group" name="group" required>
+        <option value="1">1-2</option>
+        <option value="3-4">3-4</option>
+        <option value="5-6">5-6</option>
+        <option value="7+">7+</option>
+      </select>
 
-        <label for="group">Group Size</label>
-        <select id="group" name="group" required>
-          <option value="1">1-2</option>
-          <option value="3-4">3-4</option>
-          <option value="5-6">5-6</option>
-          <option value="7+">7+</option>
-        </select>
+      <label for="notes">Additional Notes</label>
+      <textarea id="notes" name="notes" rows="3"></textarea>
 
-        <label for="notes">Additional Notes</label>
-        <textarea id="notes" name="notes" rows="3"></textarea>
+      <button type="submit">Book Now</button>
+    </form>
+  </section>
 
-        <button type="submit">Book Now</button>
-      </form>
-    </section>
-  </main>
+</main>
 
-  <footer>
-    © 2026 sigmacat24 • Built on GitHub Pages
-  </footer>
+<footer>
+© 2026 sigmacat24 • Built on GitHub Pages
+</footer>
 
-  <div class="version">v1.3.0</div>
+<div class="version">v1.4.0</div>
 
-  <!-- Popups -->
-  <div class="popup" id="directory1">
-    <h3>Entrance Bunker</h3>
-    <p>Dark metal walls, emergency lighting flickers. The lift is unstable but functional. A keypad beside the door requires a code from hidden notes.</p>
-    <button onclick="closePopup('directory1')">Close</button>
-  </div>
-  <div class="popup" id="directory2">
-    <h3>Corridor A</h3>
-    <p>Long hallway with lab doors. CCTV screens show the creature. Hidden bonus clues under floor panels.</p>
-    <button onclick="closePopup('directory2')">Close</button>
-  </div>
-  <div class="popup" id="directory3">
-    <h3>Central Lab</h3>
-    <p>The creature's evolution monitored here. Puzzle consoles control locks to containment rooms.</p>
-    <button onclick="closePopup('directory3')">Close</button>
-  </div>
-  <div class="popup" id="directory4">
-    <h3>Research Wing</h3>
-    <p>Abandoned workstations, scattered papers, experimental containers. UV lights reveal hidden messages.</p>
-    <button onclick="closePopup('directory4')">Close</button>
-  </div>
-  <div class="popup" id="directory5">
-    <h3>Containment Chamber</h3>
-    <p>Final room. Complex locking mechanisms and security doors. Final challenge awaits.</p>
-    <button onclick="closePopup('directory5')">Close</button>
-  </div>
-
-  <script>
-    function showPopup(id){document.getElementById(id).classList.add('active')}
-    function closePopup(id){document.getElementById(id).classList.remove('active')}
-  </script>
 </body>
 </html>
-
