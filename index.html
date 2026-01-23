@@ -9,14 +9,21 @@
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
 
   <style>
+    /* ===================== */
+    /* ROOT VARIABLES */
+    /* ===================== */
     :root {
-      --bg-dark: #1a0a0a;
-      --bg-mid: #330000;
-      --bg-light: #660000;
-      --accent: #ff4c4c;
-      --glass: rgba(255, 76, 76, 0.08);
+      --bg-dark: #1a0a0a;         /* Base dark red background */
+      --bg-mid: #330000;          /* Mid tone for gradient */
+      --bg-light: #660000;        /* Light tone for gradient highlights */
+      --accent: #ff4c4c;          /* Red accent for headings and buttons */
+      --glass: rgba(255,76,76,0.08); /* Glass effect on sections */
+      --glow: rgba(255,76,76,0.6);   /* Glow for hover effects */
     }
 
+    /* ===================== */
+    /* GLOBAL STYLES */
+    /* ===================== */
     * {
       margin: 0;
       padding: 0;
@@ -30,6 +37,7 @@
       background-size: 400% 400%;
       animation: gradientMove 20s ease infinite;
       color: #f2f2f2;
+      overflow-x: hidden;
     }
 
     @keyframes gradientMove {
@@ -38,58 +46,125 @@
       100% { background-position: 0% 50%; }
     }
 
+    /* ===================== */
+    /* PINWHEEL BACKGROUND */
+    /* ===================== */
+    .pinwheel {
+      position: fixed;
+      inset: -50%;
+      background: repeating-conic-gradient(
+        from 0deg,
+        #330000 0deg 20deg,
+        #660000 20deg 40deg
+      );
+      animation: spin 50s linear infinite, drift 30s linear infinite;
+      z-index: -1;
+      opacity: 0.25;
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes drift {
+      from { background-position: 0 0; }
+      to { background-position: 1000px 1000px; }
+    }
+
+    /* ===================== */
+    /* HEADER STYLES */
+    /* ===================== */
     header {
       text-align: center;
-      padding: 60px 20px;
+      padding: 80px 20px;
       background: rgba(0,0,0,0.4);
       backdrop-filter: blur(8px);
       border-bottom: 2px solid var(--accent);
+      position: relative;
+      overflow: hidden;
     }
 
     header h1 {
       font-size: clamp(2.5rem, 6vw, 4rem);
       color: var(--accent);
       letter-spacing: 0.05em;
+      position: relative;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { text-shadow: 0 0 10px var(--accent), 0 0 20px var(--accent); }
+      50% { text-shadow: 0 0 20px var(--glow), 0 0 40px var(--glow); }
     }
 
     header p {
       opacity: 0.8;
-      margin-top: 12px;
+      margin-top: 15px;
       font-size: 1.2rem;
+      animation: floatText 4s ease-in-out infinite;
     }
 
+    @keyframes floatText {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    /* ===================== */
+    /* MAIN CONTENT STYLES */
+    /* ===================== */
     main {
-      max-width: 1000px;
+      max-width: 1200px;
       margin: auto;
-      padding: 40px 20px;
+      padding: 50px 20px;
       display: grid;
-      gap: 40px;
+      gap: 50px;
     }
 
     section {
       background: var(--glass);
       backdrop-filter: blur(14px);
-      padding: 25px 30px;
+      padding: 30px 35px;
       border-radius: 20px;
       border: 1px solid rgba(255,76,76,0.2);
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      position: relative;
+      overflow: hidden;
     }
 
     section:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 15px 40px rgba(255,76,76,0.3);
+      transform: translateY(-8px);
+      box-shadow: 0 25px 60px var(--glow);
+    }
+
+    /* Floating animated circles inside sections */
+    section::before {
+      content: "";
+      position: absolute;
+      width: 200px;
+      height: 200px;
+      background: radial-gradient(circle, rgba(255,76,76,0.2) 0%, transparent 70%);
+      border-radius: 50%;
+      top: -50px;
+      right: -50px;
+      animation: floatCircle 8s ease-in-out infinite alternate;
+      z-index: 0;
     }
 
     section h2 {
       font-size: 1.8rem;
       color: var(--accent);
-      margin-bottom: 15px;
+      margin-bottom: 20px;
+      position: relative;
+      z-index: 1;
     }
 
     section p, section li {
       font-size: 1rem;
       line-height: 1.6;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
+      position: relative;
+      z-index: 1;
     }
 
     ul {
@@ -97,33 +172,48 @@
       list-style: disc;
     }
 
-    footer {
-      text-align: center;
-      padding: 30px;
-      opacity: 0.6;
-      font-size: 0.9rem;
-      border-top: 1px solid rgba(255,76,76,0.2);
+    @keyframes floatCircle {
+      0% { transform: translate(0, 0); }
+      100% { transform: translate(30px, 40px); }
     }
 
-    /* Buttons for external links */
+    /* ===================== */
+    /* BUTTONS */
+    /* ===================== */
     .btn {
       display: inline-block;
-      margin-top: 15px;
-      padding: 10px 22px;
+      margin-top: 20px;
+      padding: 12px 28px;
       border-radius: 50px;
       background: linear-gradient(135deg, #ff4c4c, #ff1a1a);
       color: #fff;
       font-weight: 600;
       text-decoration: none;
+      position: relative;
+      z-index: 1;
       transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
 
     .btn:hover {
-      transform: scale(1.05);
-      box-shadow: 0 10px 25px rgba(255,76,76,0.4);
+      transform: scale(1.1);
+      box-shadow: 0 10px 30px var(--glow);
     }
 
-    /* Version badge */
+    /* ===================== */
+    /* FOOTER */
+    /* ===================== */
+    footer {
+      text-align: center;
+      padding: 40px;
+      opacity: 0.6;
+      font-size: 0.9rem;
+      border-top: 1px solid rgba(255,76,76,0.2);
+      background: rgba(0,0,0,0.3);
+    }
+
+    /* ===================== */
+    /* VERSION BADGE */
+    /* ===================== */
     .version {
       position: fixed;
       bottom: 12px;
@@ -140,7 +230,9 @@
       pointer-events: none;
     }
 
-    /* Highlight clues and puzzles */
+    /* ===================== */
+    /* HIGHLIGHT TEXT */
+    /* ===================== */
     .highlight {
       color: #ff9999;
       font-weight: 600;
@@ -148,66 +240,81 @@
 
   </style>
 </head>
+
 <body>
 
+  <!-- ===================== -->
+  <!-- PINWHEEL BACKGROUND -->
+  <!-- ===================== -->
+  <div class="pinwheel"></div>
+
+  <!-- ===================== -->
+  <!-- HEADER -->
+  <!-- ===================== -->
   <header>
     <h1>SUBLEVEL: Biocritter Division</h1>
-    <p>Escape Room Story & Puzzle Guide</p>
+    <p>Interactive Escape Room Experience</p>
   </header>
 
+  <!-- ===================== -->
+  <!-- MAIN CONTENT -->
+  <!-- ===================== -->
   <main>
 
+    <!-- Section: Introduction -->
     <section>
-      <h2>Story Concept</h2>
-      <p><span class="highlight">Theme:</span> Liminal Space</p>
-      <p><span class="highlight">Setting:</span> Hidden Biological Laboratory beneath Florida</p>
-      <p><span class="highlight">Atmosphere:</span> Mysterious, Tense, Futuristic</p>
-      <p><span class="highlight">Backstory:</span> Players are a group of researchers hired by an unknown organisation to investigate an old biological research lab. They enter via a bunker and travel down an unstable lift into the facility’s vast corridors.</p>
-      <p><span class="highlight">Main Objective:</span> Stop the creature from fully evolving before time runs out.</p>
-      <p><span class="highlight">Failure Consequence:</span> Lockdown activates if evolution completes, leaving only alternate escape routes. If unsuccessful, players are trapped forever.</p>
-      <p><span class="highlight">Antagonist:</span> The evolving creature, progress visible through CCTV and affected by bonus puzzles.</p>
+      <h2>Welcome to the Lab</h2>
+      <p>Step into a secret underground laboratory, hidden beneath Florida. Navigate through dark corridors, uncover clues, and survive the evolving <span class="highlight">creature</span>.</p>
+      <a href="#" class="btn">Start the Experience</a>
     </section>
 
+    <!-- Section: Features -->
     <section>
-      <h2>Story Structure</h2>
+      <h2>Features</h2>
       <ul>
-        <li><strong>Beginning:</strong> Enter via unstable lift; introduce world & lab setting.</li>
-        <li><strong>Middle:</strong> Navigate corridors, solve puzzles, discover creature’s evolution progress, tension rises.</li>
-        <li><strong>Ending:</strong> Final challenge: Stop evolution or escape quickly after creature fully evolves. Outcome: creature killed/trapped or players escape alive.</li>
+        <li>Dynamic puzzles scattered throughout multiple rooms.</li>
+        <li>Hidden UV messages revealed through mini challenges.</li>
+        <li>Real-time CCTV simulation of the lab’s central room.</li>
+        <li>Bonus puzzles affect creature evolution — your choices matter.</li>
+        <li>Immersive storytelling with beginning, middle, and high-stakes endings.</li>
       </ul>
     </section>
 
+    <!-- Section: Story -->
     <section>
-      <h2>Clues & Puzzle Ideas</h2>
+      <h2>The Story</h2>
+      <p>Players are researchers hired by an unknown organization to investigate a long-abandoned biological lab. As they descend through an unstable lift, tension rises with every corridor. Clues hint at the laboratory’s dark past, and the evolving <span class="highlight">creature</span> threatens to lock down the facility forever.</p>
+    </section>
+
+    <!-- Section: Puzzles -->
+    <section>
+      <h2>Puzzle Mechanics</h2>
       <ul>
-        <li>Hidden messages using UV ink; discovered via bonus puzzles.</li>
-        <li>Cypher wheels / Caesar shifts to decode messages.</li>
-        <li>Jigsaw map fragments revealing coordinates to next area.</li>
-        <li>Locked boxes requiring symbol sequences.</li>
-        <li>Pattern matching in room objects (tiles, books, spines).</li>
-        <li>Audio messages with reversed speech.</li>
-        <li>Combination locks revealed through story clues.</li>
-        <li>Puzzle boxes containing next narrative parts.</li>
+        <li>Decode messages using cypher wheels and coded notes.</li>
+        <li>Combine jigsaw map fragments to locate rooms.</li>
+        <li>Solve pattern-based puzzles to unlock secret doors.</li>
+        <li>Listen carefully to reversed audio recordings for clues.</li>
+        <li>Use UV tools to reveal hidden symbols off the main path.</li>
       </ul>
     </section>
 
+    <!-- Section: Get Involved -->
     <section>
-      <h2>Example Story Concepts</h2>
-      <ul>
-        <li>The Forgotten Library – Solve riddles to unlock banned knowledge and a memory-curing virus.</li>
-        <li>Time Traveller’s Lab – Repair a broken time machine before the lab collapses.</li>
-        <li>Pharaoh’s Tomb – Decode hieroglyphs before a curse awakens.</li>
-        <li>The Vanished Astronaut – Investigate strange transmissions from a missing crew member.</li>
-        <li>The Stolen Painting – Recover coded clues hidden in artworks before the thief returns.</li>
-      </ul>
+      <h2>Get Involved</h2>
+      <p>Participate solo or in groups. Every puzzle solved affects your chances of stopping the creature. Are you ready to test your wits, courage, and teamwork in the ultimate <span class="highlight">escape challenge</span>?</p>
+      <a href="#" class="btn">Join Now</a>
     </section>
 
   </main>
 
+  <!-- ===================== -->
+  <!-- FOOTER -->
+  <!-- ===================== -->
   <footer>
     © 2026 sigmacat24 • Built on GitHub Pages
   </footer>
 
+  <!-- VERSION TAG -->
   <div class="version">v1.0.0</div>
 
 </body>
